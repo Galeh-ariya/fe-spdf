@@ -1,0 +1,19 @@
+node_modules
+dist
+.git
+.gitignore
+
+# .env lokal JANGAN ikut masuk image: kalau ikut, nilainya bisa menimpa
+# build arg VITE_API_BASE_URL dan bundle produksi akan menunjuk ke localhost.
+.env
+.env.*
+
+docker-compose.yml
+docker-compose.*.yml
+Dockerfile
+.dockerignore
+
+*.log
+.vscode
+.idea
+.DS_Store

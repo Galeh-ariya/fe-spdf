@@ -1,0 +1,27 @@
+name: pdf-locker-fe
+
+# Stack frontend: nginx menyajikan hasil build Vite + mem-proxy /api ke backend.
+# Backend & MySQL hidup di compose milik repo BE. Keduanya bertemu di jaringan
+# `pdf-locker-net` yang dibuat oleh stack BE — jadi stack BE harus `up` dulu,
+# kalau tidak compose di sini akan bilang "network pdf-locker-net not found".
+
+services:
+  frontend:
+    build:
+      context: .
+      args:
+        # Kosong = pakai URL relatif + proxy nginx. Isi hanya kalau backend
+        # dipanggil dari domain lain (lihat komentar di Dockerfile).
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL-}
+    image: pdf-locker-frontend:latest
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    networks:
+      - pdf-locker
+
+networks:
+  pdf-locker:
+    name: pdf-locker-net
+    # Dibuat oleh docker-compose.yml di repo BE, bukan di sini.
+    external: true
